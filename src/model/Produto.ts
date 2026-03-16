@@ -4,6 +4,7 @@ export abstract class Produto {
     private _nome: string;
     private _preco: number;
     private _estoque: number;
+    buscarNoArray: any;
 
     constructor(id: number, nome: string, preco: number, estoque: number) {
         this._id = id;
@@ -53,7 +54,7 @@ export abstract class Produto {
         console.log("Estoque: " + this._estoque);
 
     }
-
+      
 }
 
 

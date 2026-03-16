@@ -2,17 +2,27 @@ import readlinesync = require("readline-sync");
 import { Produto } from "./src/model/Produto";
 import { ProdutoSkinCare } from "./src/model/ProdutoSkinCare";
 import { ProdutoMaquiagem } from "./src/model/ProdutoMaquiagem";
+import { ProdutoController } from "./src/Controller/ProdutoController";
 
 export function main() {
 
-    let opcao: number;
+    let produto: ProdutoController = new ProdutoController()
+
+    let opcao, id, preco, estoque: number;
+    let nome, cor, tipoPele, tipo: string;
+    const tipoProdutos = ['SkinCare', 'Maquiagem']
+
+
+
     //const produto = new Produto(1, "Protetor Solar", 89.90, 20);
     // produto.visualizar();
-    const produtoskincare = new ProdutoSkinCare(1, "Protetor", 89.90, 20, "Mista")
-    produtoskincare.visualizar();
+    //  const produtoskincare = new ProdutoSkinCare(1, "Protetor Solar", 89.90, 20, "Mista")
+    // produtoskincare.visualizar();
 
-    const produtomaquiagem = new ProdutoMaquiagem(1, "Batom 24 horas", 39.90, 15, "Batom Matte", "Marrom");
-    produtomaquiagem.visualizar();
+    // const produtomaquiagem = new ProdutoMaquiagem(1, "Batom 24 horas", 39.90, 15, "Batom Matte", "Marrom");
+    //   produtomaquiagem.visualizar();
+
+
 
     while (true) {
         console.log("**************************************");
@@ -40,27 +50,56 @@ export function main() {
             case 1:
                 console.log("Cadastrar Produto");
 
+                let p1: ProdutoSkinCare = new ProdutoSkinCare(1, "Protetor Solar", 89.99, 20, "Mista");
+                produto.cadastrar(p1);
+
+                let p2: ProdutoMaquiagem = new ProdutoMaquiagem(2, "Batom 24 Horas", 49.99, 30, "Batom Matte", "Marrom");
+                produto.cadastrar(p2);
+
+                produto.listarTodos();
+
                 keyPress()
                 break;
 
             case 2:
-                console.log("Listar Produtos");
+                console.log("\n\nListar Produtos");
+                produto.listarTodos();
 
                 keyPress()
                 break;
 
             case 3:
-                console.log("Buscar Produto");
+                console.log("\n\nBuscar Produto");
+                console.log("\n\nDigite o ID do produto: ");
+                id = readlinesync.questionInt("");
+
+                produto.procurarPorId(id);
+
                 keyPress()
                 break;
 
             case 4:
-                console.log("Atualizar Produto");
+                console.log("\n\nAtualizar Produto");
+
+                let produtoAtualizado: ProdutoSkinCare = new ProdutoSkinCare(1, "Protetor Solar FPS 50", 99.99, 25, "Mista");
+                produto.atualizar(produtoAtualizado);
+
+                produto.listarTodos();
+
                 keyPress()
                 break;
 
+
             case 5:
-                console.log("Deletar Produto");
+                console.log("\n\nDeletar Produto");
+
+                console.log("\nDigite o ID do produto: ");
+                id = readlinesync.questionInt("");
+
+                produto.deletar(id);
+
+                produto.listarTodos();
+
                 keyPress()
                 break;
 
